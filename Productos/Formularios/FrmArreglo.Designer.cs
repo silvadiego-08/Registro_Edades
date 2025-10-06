@@ -29,11 +29,14 @@
         private void InitializeComponent()
         {
             this.gbEdades = new System.Windows.Forms.GroupBox();
+            this.btnAgregar = new System.Windows.Forms.Button();
             this.lblPromedio = new System.Windows.Forms.Label();
             this.lbEdades = new System.Windows.Forms.ListBox();
             this.tbEdad = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.btnAgregar = new System.Windows.Forms.Button();
+            this.pbCapacidad = new System.Windows.Forms.ProgressBar();
+            this.lblMayoresEdad = new System.Windows.Forms.Label();
+            this.lblCantidadMenores = new System.Windows.Forms.Label();
             this.gbEdades.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -50,6 +53,16 @@
             this.gbEdades.TabIndex = 0;
             this.gbEdades.TabStop = false;
             this.gbEdades.Text = "Edades";
+            // 
+            // btnAgregar
+            // 
+            this.btnAgregar.Location = new System.Drawing.Point(61, 54);
+            this.btnAgregar.Name = "btnAgregar";
+            this.btnAgregar.Size = new System.Drawing.Size(75, 23);
+            this.btnAgregar.TabIndex = 1;
+            this.btnAgregar.Text = "Agregar";
+            this.btnAgregar.UseVisualStyleBackColor = true;
+            this.btnAgregar.Click += new System.EventHandler(this.btnAgregar_Click);
             // 
             // lblPromedio
             // 
@@ -87,21 +100,39 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "Edad:";
             // 
-            // btnAgregar
+            // pbCapacidad
             // 
-            this.btnAgregar.Location = new System.Drawing.Point(61, 54);
-            this.btnAgregar.Name = "btnAgregar";
-            this.btnAgregar.Size = new System.Drawing.Size(75, 23);
-            this.btnAgregar.TabIndex = 1;
-            this.btnAgregar.Text = "Agregar";
-            this.btnAgregar.UseVisualStyleBackColor = true;
-            this.btnAgregar.Click += new System.EventHandler(this.btnAgregar_Click);
+            this.pbCapacidad.Location = new System.Drawing.Point(181, 12);
+            this.pbCapacidad.Name = "pbCapacidad";
+            this.pbCapacidad.Size = new System.Drawing.Size(301, 43);
+            this.pbCapacidad.TabIndex = 1;
+            // 
+            // lblMayoresEdad
+            // 
+            this.lblMayoresEdad.AutoSize = true;
+            this.lblMayoresEdad.Location = new System.Drawing.Point(178, 83);
+            this.lblMayoresEdad.Name = "lblMayoresEdad";
+            this.lblMayoresEdad.Size = new System.Drawing.Size(203, 16);
+            this.lblMayoresEdad.TabIndex = 2;
+            this.lblMayoresEdad.Text = "Cantidad de Mayores de edad: 0";
+            // 
+            // lblCantidadMenores
+            // 
+            this.lblCantidadMenores.AutoSize = true;
+            this.lblCantidadMenores.Location = new System.Drawing.Point(178, 156);
+            this.lblCantidadMenores.Name = "lblCantidadMenores";
+            this.lblCantidadMenores.Size = new System.Drawing.Size(203, 16);
+            this.lblCantidadMenores.TabIndex = 3;
+            this.lblCantidadMenores.Text = "Cantidad de Menores de edad: 0";
             // 
             // FrmArreglo
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(503, 351);
+            this.Controls.Add(this.lblCantidadMenores);
+            this.Controls.Add(this.lblMayoresEdad);
+            this.Controls.Add(this.pbCapacidad);
             this.Controls.Add(this.gbEdades);
             this.Name = "FrmArreglo";
             this.Text = "Arreglo";
@@ -109,6 +140,7 @@
             this.gbEdades.ResumeLayout(false);
             this.gbEdades.PerformLayout();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -120,5 +152,8 @@
         private System.Windows.Forms.TextBox tbEdad;
         private System.Windows.Forms.Label lblPromedio;
         private System.Windows.Forms.Button btnAgregar;
+        private System.Windows.Forms.ProgressBar pbCapacidad;
+        private System.Windows.Forms.Label lblMayoresEdad;
+        private System.Windows.Forms.Label lblCantidadMenores;
     }
 }

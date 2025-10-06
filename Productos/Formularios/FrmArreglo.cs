@@ -30,7 +30,7 @@ namespace Productos.Formularios
         {
             try
             {
-                if (int.TryParse(tbEdad.Text, out int edad) && edad > 0) EdadDao.edades[EdadDao.pos++] = edad;
+                if (int.TryParse(tbEdad.Text, out int edad) && edad > 0) { EdadDao.edades[EdadDao.pos++] = edad; int valor = EdadDao.pos / 5 * 100; pbCapacidad.Value = valor; }
                 else MessageBox.Show("Solo se permiten numero enteros", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             catch (IndexOutOfRangeException)
@@ -41,6 +41,8 @@ namespace Productos.Formularios
             {
                 Utileria();
                 CalcularPromedio();
+                CalcularMayores();
+                CalcularMenores();
             }
         }
 
@@ -83,6 +85,48 @@ namespace Productos.Formularios
             else
             {
                 lblPromedio.Text = "Promedio: 0";
+            }
+        }
+        private void CalcularMayores()
+        {
+            if (EdadDao.pos > 0)
+            {
+                int mayores = 0;
+                for (int i = 0; i < EdadDao.pos; i++)
+                {
+                    if (EdadDao.edades[i] >= 18)
+                    {
+                        mayores++;
+                    }
+                }
+                lblMayoresEdad.Text = "Mayores de edad: " + mayores;
+                lblCantidadMenores.Text = "Menores de edad: " + (EdadDao.pos - mayores);
+            }
+            else
+            {
+                lblMayoresEdad.Text = "Mayores de edad: 0";
+                lblCantidadMenores.Text = "Menores de edad: 0";
+            }
+        }
+        private void CalcularMenores()
+        {
+            if (EdadDao.pos > 0)
+            {
+                int menores = 0;
+                for (int i = 0; i < EdadDao.pos; i++)
+                {
+                    if (EdadDao.edades[i] < 18)
+                    {
+                        menores++;
+                    }
+                }
+                lblCantidadMenores.Text = "Menores de edad: " + menores;
+                lblMayoresEdad.Text = "Mayores de edad: " + (EdadDao.pos - menores);
+            }
+            else
+            {
+                lblCantidadMenores.Text = "Menores de edad: 0";
+                lblMayoresEdad.Text = "Mayores de edad: 0";
             }
         }
     }
