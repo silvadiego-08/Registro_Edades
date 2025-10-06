@@ -77,7 +77,6 @@
             this.tbEdad.TabIndex = 1;
             this.tbEdad.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.tbEdad.KeyDown += new System.Windows.Forms.KeyEventHandler(this.tbEdad_KeyDown);
-            this.tbEdad.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.tbEdad_KeyPress);
             // 
             // label1
             // 

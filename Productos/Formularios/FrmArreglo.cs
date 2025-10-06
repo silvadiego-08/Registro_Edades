@@ -32,12 +32,15 @@ namespace Productos.Formularios
             {
                 if (int.TryParse(tbEdad.Text, out int edad) && edad > 0) EdadDao.edades[EdadDao.pos++] = edad;
                 else MessageBox.Show("Solo se permiten numero enteros", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }catch(IndexOutOfRangeException) {
+            }
+            catch (IndexOutOfRangeException)
+            {
                 MessageBox.Show("No se puede agregr mas elementos", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             finally
             {
                 Utileria();
+                CalcularPromedio();
             }
         }
 
@@ -65,10 +68,22 @@ namespace Productos.Formularios
             agregar();
         }
 
-        private void tbEdad_KeyPress(object sender, KeyPressEventArgs e)
+        private void CalcularPromedio()
         {
-
+            if (EdadDao.pos > 0)
+            {
+                int suma = 0;
+                for (int i = 0; i < EdadDao.pos; i++)
+                {
+                    suma += EdadDao.edades[i];
+                }
+                double promedio = (double)suma / EdadDao.pos;
+                lblPromedio.Text = "Promedio: " + promedio.ToString("F2");
+            }
+            else
+            {
+                lblPromedio.Text = "Promedio: 0";
+            }
         }
     }
-
 }
